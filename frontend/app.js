@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 let lastData = null;
-let apiBase = localStorage.getItem("b3_api_url") || "https://SEU-BACKEND.onrender.com";
+let apiBase = localStorage.getItem("b3_api_url") || "https://nb-asset.onrender.com";
 
 const money = n => n == null || !Number.isFinite(Number(n)) ? "N/D" :
   Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:2});
