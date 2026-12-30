@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="B3 PRO">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>B3 PRO</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div><div class="brand">B3<span>PRO</span></div><div class="tagline">VALUATION & INTELLIGENCE</div></div>
+  <div class="status"><i></i> ONLINE</div>
+</header>
+<main>
+  <section class="search panel">
+    <div class="searchrow">
+      <input id="ticker" value="ALOS3" maxlength="12" aria-label="Ticker da ação" placeholder="Ex.: ALOS3">
+      <button id="analyze">ANALISAR</button>
+    </div>
+    <div class="subtle" id="company">Digite um ticker da B3 para começar.</div>
+    <div class="error" id="error"></div>
+  </section>
+
+  <section class="metrics" id="metrics">
+    <article class="metric"><small>COTAÇÃO ATUAL</small><strong id="price">—</strong><em id="tickerLabel">—</em></article>
+    <article class="metric"><small>VALOR JUSTO</small><strong id="fair">—</strong><em>DCF — cenário base</em></article>
+    <article class="metric"><small>PREÇO DE ENTRADA</small><strong id="entry">—</strong><em>Com margem de segurança</em></article>
+    <article class="metric"><small>POTENCIAL</small><strong id="upside">—</strong><em>Valor justo vs. cotação</em></article>
+    <article class="metric"><small>TIR NOMINAL</small><strong id="tir">—</strong><em>Retorno implícito anual</em></article>
+    <article class="metric"><small>TIR REAL</small><strong id="tirreal">—</strong><em>Descontada a inflação</em></article>
+  </section>
+
+  <section class="panel controls">
+    <div class="sectionhead"><div><h2>Premissas do valuation</h2><p>Altere as premissas e recalcule.</p></div></div>
+    <div class="fields">
+      <label>WACC (%)<input id="wacc" type="number" value="14" step="0.5"></label>
+      <label>Crescimento perpétuo (%)<input id="growth" type="number" value="4" step="0.5"></label>
+      <label>Inflação anual (%)<input id="inflation" type="number" value="4.5" step="0.1"></label>
+      <label>Margem de segurança (%)<input id="mos" type="number" value="25" step="1"></label>
+      <label>Crescimento receita — ano 1 (%)<input id="g1" type="number" value="8" step="1"></label>
+      <label>Crescimento receita — ano 5 (%)<input id="g5" type="number" value="4" step="1"></label>
+    </div>
+    <div class="hint">A projeção considera os cinco exercícios seguintes ao ano corrente.</div>
+  </section>
+
+  <section class="panel">
+    <div class="sectionhead"><div><h2>Projeção financeira — 5 anos</h2><p>Receita, EBIT, NOPAT e fluxo de caixa livre.</p></div><span class="pill">DCF</span></div>
+    <div id="projectionTable" class="tablewrap"><div class="empty">Faça uma análise para visualizar a projeção.</div></div>
+  </section>
+
+  <section class="charts">
+    <article class="panel chartpanel"><h2>Receita: histórico e projeção</h2><div id="revenueChart" class="chart"></div></article>
+    <article class="panel chartpanel"><h2>FCFF projetado</h2><div id="fcffChart" class="chart"></div></article>
+    <article class="panel chartpanel"><h2>Monte Carlo — valor por ação</h2><div id="mcChart" class="chart"></div><div class="legend"><span class="red">Cotação atual</span><span class="green">Mediana</span><span class="orange">P10</span><span class="purple">P90</span></div></article>
+    <article class="panel chartpanel"><h2>TIR nominal e real</h2><div id="tirChart" class="chart"></div></article>
+    <article class="panel chartpanel"><h2>Cenários de valuation</h2><div id="scenarioChart" class="chart"></div></article>
+    <article class="panel chartpanel"><h2>Histórico de cotação</h2><div id="priceChart" class="chart"></div></article>
+  </section>
+
+  <section class="panel">
+    <div class="sectionhead"><div><h2>Resumo do valuation</h2><p>Composição do valor econômico estimado.</p></div></div>
+    <div id="valuationTable" class="tablewrap"><div class="empty">Aguardando análise.</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="sectionhead"><div><h2>Relatórios</h2><p>Exporte a análise apresentada no aplicativo.</p></div></div>
+    <div class="actions"><button class="secondary" id="csv">BAIXAR PROJEÇÃO CSV</button><button class="secondary" id="print">IMPRIMIR / SALVAR PDF</button></div>
+    <p class="hint" id="updated">Os dados serão atualizados após a consulta.</p>
+  </section>
+  <footer> B3 PRO • Ferramenta de análise, não recomendação de investimento. Dados de terceiros sujeitos a atraso, revisão e indisponibilidade.</footer>
+</main>
+<nav class="bottomnav"><span class="active">◈<small>Análise</small></span><span>▥<small>Valuation</small></span><span>⌁<small>Mercado</small></span></nav>
+<script src="app.js"></script>
+</body>
+</html>
